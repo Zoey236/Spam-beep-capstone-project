@@ -17,8 +17,8 @@ import streamlit as st
 # ============================================
 
 st.set_page_config(
-    page_title="MessageGuard AI",
-    page_icon="🛡️",
+    page_title="Spam Beep",
+    page_icon="🎤",
     layout="centered"
 )
 
@@ -213,13 +213,13 @@ def prepare_message(message):
 
 sample_messages = {
     "Spam example": (
-        "Congratulations! You have won a £1,000 prize. "
+        "Congratulations! You have won a $400 prize. "
         "Call now to claim your reward!"
     ),
 
     "Legitimate message": (
-        "Hey, are we still meeting tomorrow? "
-        "Let me know what time works for you."
+        "Hey, bro are we still meeting tomorrow? "
+        "Let me know what time works for you, so we meet."
     ),
 
     "Message containing a shortened URL": (
@@ -233,16 +233,16 @@ sample_messages = {
 # 11. APPLICATION HEADER
 # ============================================
 
-st.title("🛡️ MessageGuard AI")
+st.title("🚨 Spam-Beep")
 
 st.subheader(
-    "Intelligent SMS Spam Detection System"
+    "Smart SMS Spam Detection System"
 )
 
 st.write(
     """
-    MessageGuard AI uses Natural Language Processing
-    and Machine Learning to identify potentially
+    Spam Beep uses Natural Language Processing
+    and Machine Learning to alert against potentially
     unwanted or suspicious SMS messages.
     """
 )
@@ -307,7 +307,7 @@ if analyze_button:
         try:
 
             with st.spinner(
-                "MessageGuard AI is analyzing your message..."
+                "Spam Beep is analyzing your message..."
             ):
 
                 input_data, urls, emails = prepare_message(
@@ -323,12 +323,12 @@ if analyze_button:
             if prediction == "spam":
 
                 st.error(
-                    "🚨 Potential SPAM Message"
+                    "⏰ Potential SPAM Message"
                 )
 
                 st.write(
                     """
-                    The model detected patterns associated
+                    Spam Beep detected patterns associated
                     with spam or unwanted messages.
 
                     Be cautious before responding, clicking
@@ -339,7 +339,7 @@ if analyze_button:
             else:
 
                 st.success(
-                    "✅ HAM — Likely Legitimate Message"
+                    "✅ This Likely Legitimate Message"
                 )
 
                 st.write(
@@ -405,7 +405,7 @@ if analyze_button:
                 fraudulent, and a message classified as SPAM
                 may sometimes be legitimate.
 
-                MessageGuard AI does not open links, verify
+                Spam Beep cannot verify
                 website reputation, or guarantee that a
                 message is safe.
                 """
@@ -429,9 +429,9 @@ if analyze_button:
 st.divider()
 
 st.caption(
-    "MessageGuard AI | NLP and Machine Learning"
+    "Spam Beep | NLP and Machine Learning"
 )
 
 st.caption(
-    "SMS Spam Detection Capstone Project"
+    " Spam Detection Capstone Project"
 )
