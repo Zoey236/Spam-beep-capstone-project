@@ -1,5 +1,5 @@
 # ============================================
-# MESSAGEGUARD AI
+# SPAM BEEP
 # INTELLIGENT SMS SPAM DETECTION SYSTEM
 # Streamlit Application
 # ============================================
