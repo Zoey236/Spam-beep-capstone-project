@@ -1,125 +1,151 @@
-MessageGuard AI
+# 🚨 Spam Beep
 
-Development of an Intelligent SMS Spam Detection System Using Natural Language Processing and Machine Learning
+**An Intelligent SMS Spam Detection System using Natural Language Processing and Machine Learning**
 
-Project Overview
+[![Open in Streamlit](https://static.streamlit.io/badges/streamlit_badge_black_white.svg)](https://spam-beep-capstone-project-4t4zyr82huryhkuq8azmcn.streamlit.app/)
 
-MessageGuard AI is a machine-learning-based SMS spam detection system that uses Natural Language Processing (NLP) to classify text messages as either HAM (legitimate) or SPAM (unwanted or potentially fraudulent).
+Spam Beep is a capstone project that classifies SMS text as either **SPAM** or **legitimate (HAM)**. It combines TF-IDF text features with URL-, email-, and address-related indicators, then uses a trained machine-learning model to produce real-time predictions through an interactive Streamlit interface.
 
-The system analyses message content and selected message features to identify patterns commonly associated with spam. It provides users with a simple interface for submitting messages and viewing classification results.
+## Live Application
 
-Problem Statement
+👉 **Try Spam Beep:** https://spam-beep-capstone-project-4t4zyr82huryhkuq8azmcn.streamlit.app/
 
-SMS messages are still used to distribute unwanted advertisements, misleading offers, and potentially fraudulent messages. Identifying such messages manually can be difficult, especially when they resemble legitimate communication.
+## Features
 
-MessageGuard AI explores how NLP and machine learning can help automate the identification of SMS spam.
+- Paste or type an SMS message for instant analysis.
+- Choose from built-in spam, legitimate, and shortened-URL examples.
+- Receive a clear **SPAM** or **legitimate** prediction.
+- View the number and details of detected URLs and email addresses.
+- Identify commonly used shortened links and IP-address-based URLs.
+- Use a lightweight, responsive interface hosted with Streamlit.
+- Includes clear safety guidance explaining the limitations of automated predictions.
 
-Project Objectives
+## How It Works
 
-- Develop an intelligent SMS spam classification system.
-- Apply text preprocessing techniques to improve message representation.
-- Extract textual features using TF-IDF.
-- Train and compare multiple machine-learning algorithms.
-- Evaluate model performance using classification metrics and confusion matrices.
-- Build an interactive application for testing SMS messages.
+1. **Text preparation** converts the message to lowercase, replaces URLs and email addresses with placeholders, and normalizes whitespace.
+2. **URL and email analysis** records URL count, email count, shortened-URL presence, and IP-address indicators.
+3. **Feature extraction** combines cleaned text TF-IDF features with selected numerical indicators.
+4. **Prediction** sends the prepared data to a saved Linear SVM pipeline.
+5. **Results** are displayed with relevant message indicators and a safety notice.
 
-Dataset
+## Model Results
 
-The project uses the SMS Spam Collection Dataset from the UCI Machine Learning Repository.
+The project compared three supervised machine-learning models using a held-out test set of **1,034 messages**.
 
-- Original dataset: 5,572 messages.
-- Original HAM messages: 4,825.
-- Original SPAM messages: 747.
-- Duplicate messages removed: 403.
-- Final dataset: 5,169 messages.
-- Final HAM messages: 4,516.
-- Final SPAM messages: 653.
+| Model | Accuracy | Spam Precision | Spam Recall | Spam F1-Score |
+|---|---:|---:|---:|---:|
+| Linear SVM | 98.16% | 95.16% | 90.08% | 92.55% |
+| Logistic Regression | 97.78% | 90.91% | 91.60% | 91.25% |
+| Multinomial Naive Bayes | 96.23% | 100.00% | 70.23% | 82.51% |
 
-Dataset source: https://archive.ics.uci.edu/dataset/228/sms+spam+collection
+### Selected Model
 
-Technologies Used
+**Linear Support Vector Machine (Linear SVM)** was selected as the primary model. It achieved the strongest overall accuracy and spam F1-score while maintaining good spam precision.
+
+## Dataset
+
+This project uses the [SMS Spam Collection Dataset](https://archive.ics.uci.edu/dataset/228/sms+spam+collection) from the UCI Machine Learning Repository.
+
+- Original messages: 5,572
+- Original HAM messages: 4,825
+- Original SPAM messages: 747
+- Duplicate messages removed: 403
+- Final dataset: 5,169 messages
+- Final HAM messages: 4,516
+- Final SPAM messages: 653
+
+The cleaned dataset was divided into 80% training data and 20% testing data using stratified sampling.
+
+## Technology Stack
 
 - Python
-- Pandas
-- NumPy
-- Scikit-learn
-- NLTK
-- Matplotlib
-- Seaborn
-- TF-IDF Vectorization
 - Streamlit
+- Pandas
+- Scikit-learn 1.6.1
+- TF-IDF Vectorization
+- Linear SVM
 - Joblib
 
-Methodology
+## Project Structure
 
-The project followed these major stages:
+```text
+.
+├── app.py                              # Streamlit application and prediction interface
+├── messageguard_model.joblib           # Saved trained machine-learning pipeline
+├── Spam_Identifiaction_Model.ipynb     # Data preparation, modelling, and evaluation
+├── requirements.txt                    # Python dependencies
+└── README.md                           # Project documentation
+```
 
-1. Data Collection: Obtained the SMS Spam Collection dataset from UCI.
-2. Data Exploration: Examined message distribution, duplicates, missing values, and message characteristics.
-3. Data Cleaning: Removed duplicate records and prepared the dataset for modelling.
-4. Exploratory Data Analysis: Examined message lengths, word counts, and frequently occurring words across HAM and SPAM messages.
-5. Text Preprocessing: Converted text to lowercase, replaced detected URLs and email addresses with placeholders, and normalized whitespace.
-6. Feature Engineering: Extracted URL and email-related indicators, including URL count, email count, shortened URL indicators, and IP-address indicators.
-7. Data Splitting: Divided the cleaned dataset into 80% training data and 20% testing data using stratified sampling.
-8. Feature Extraction: Applied TF-IDF with unigram and bigram features, alongside selected numerical features.
-9. Model Training: Trained and compared three machine-learning algorithms.
-10. Model Evaluation: Evaluated the models using accuracy, spam precision, spam recall, F1-score, confusion matrices, and error analysis.
-11. Model Deployment: Saved the selected model using Joblib and integrated it into a Streamlit application.
+## Run Locally
 
-Machine Learning Models
+### 1. Clone the repository
 
-The following algorithms were implemented and compared:
+```bash
+git clone https://github.com/Zoey236/Spam-beep-capstone-project.git
+cd Spam-beep-capstone-project
+```
 
-- Multinomial Naive Bayes
-- Logistic Regression
-- Linear Support Vector Machine (Linear SVM)
+### 2. Install dependencies
 
-Model Evaluation Results
+```bash
+pip install -r requirements.txt
+```
 
-The models were evaluated on a test set containing 1,034 messages.
+### 3. Start the application
 
-Model| Accuracy| Spam Precision| Spam Recall| Spam F1-Score
-Linear SVM| 98.16%| 95.16%| 90.08%| 92.55%
-Logistic Regression| 97.78%| 90.91%| 91.60%| 91.25%
-Multinomial Naive Bayes| 96.23%| 100.00%| 70.23%| 82.51%
+```bash
+streamlit run app.py
+```
 
-Selected Model
+Streamlit will print a local URL, usually `http://localhost:8501`, which can be opened in a browser.
 
-Linear Support Vector Machine (Linear SVM) was selected as the primary model because it achieved the highest overall accuracy, spam precision, and spam F1-score among the three models evaluated.
+## Example Messages
 
-Although Logistic Regression achieved a slightly higher spam recall, Linear SVM provided a stronger overall balance between identifying spam and avoiding false alarms.
+### Spam example
 
-Application Features
+```text
+Congratulations! You have won a $400 prize. Call now to claim your reward!
+```
 
-- Text input for SMS messages.
-- Optional sample messages for testing.
-- Automated HAM or SPAM classification.
-- Detection and display of URLs and email addresses found in submitted messages.
-- Indicators for selected URL characteristics.
-- Interactive Streamlit interface.
+### Legitimate example
 
-Model Performance and Limitations
+```text
+Hey, bro are we still meeting tomorrow? Let me know what time works for you, so we meet.
+```
 
-The model achieved 98.16% accuracy on the held-out test set. However, performance on this dataset does not guarantee the same results on modern SMS messages.
+### Shortened URL example
 
-The classifier learns statistical patterns from its training data and does not genuinely understand every message. It may produce false positives or miss spam messages.
+```text
+Your account has been selected for a reward. Visit http://bit.ly/example to claim your prize.
+```
 
-Although the application identifies certain URL characteristics, it does not open links, check website reputation, or independently verify whether a URL is malicious. Therefore, MessageGuard AI should be treated as a spam-classification prototype rather than a complete fraud-detection or cybersecurity solution.
+## Limitations
 
-Future Improvements
+Spam Beep is an educational machine-learning application rather than a complete security system.
 
-- Integrate authorized email services for suspicious-message analysis.
-- Introduce URL reputation and threat-intelligence checks.
-- Explore screenshot-based message analysis using OCR.
-- Develop a more advanced web interface and API.
-- Evaluate the model using larger and more recent SMS datasets.
-- Explore deep-learning approaches for improved text classification.
+- Predictions are based on patterns from historical training data and may not generalize to modern or deliberately disguised spam.
+- Legitimate messages can be classified incorrectly, and fraudulent messages can be missed.
+- URL detection does not open links or determine whether a website is safe.
+- The app does not check website reputation or independently verify message authenticity.
 
-Conclusion
+Users should remain cautious about unknown links, requests for personal information, and urgent payment requests.
 
-MessageGuard AI demonstrates the application of Natural Language Processing and supervised machine learning to SMS spam detection. Through data preprocessing, TF-IDF feature extraction, model comparison, and deployment, the project provides an interactive prototype for classifying SMS messages and identifying potentially unwanted communication.
+## Future Improvements
 
-Repository
+- Add authorized email and message-channel support.
+- Integrate URL reputation and threat-intelligence services.
+- Support OCR-based screenshot analysis.
+- Develop a REST API and more advanced web interface.
+- Retrain with larger and more recent datasets.
+- Explore transformer and deep-learning approaches.
 
-GitHub: https://github.com/Excellight/Messengerism
-Streamlit app: https://messengerism-7xwvzm5xjcraca5q9wor8y.streamlit.app/
+## Author
+
+**Zoey236**
+
+GitHub: https://github.com/Zoey236
+
+## License
+
+This project was developed for academic and educational purposes.
